@@ -8,5 +8,13 @@ package aufgabe1
 // PrefixBelow10 erwartet eine Liste "list" von Zahlen und liefert
 // die längste Teil-Liste, mit der "list" beginnt und die nur Zahlen < 10 enthält.
 func PrefixBelow10(list []int) []int {
-	return []int{}
+	Ausgabe := []int{}
+	for i := range len(list) {
+		if list[i] < 10 {
+			Ausgabe = append(Ausgabe, list[i])
+		} else {
+			break
+		}
+	}
+	return Ausgabe
 }
