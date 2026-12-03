@@ -13,5 +13,31 @@ MAX. PUNKTE: 10
 // Ursprungslisten, mehrfach vorkommende Elemente werden entsprechend wiederholt.
 // Die Elemente aus l1 kommen vor denen aus l2 in der Ergebnisliste vor.
 func SymmetricDifference(l1, l2 []int) []int {
-	return []int{}
+	Ausgabe := []int{}
+
+	for i := range len(l1) {
+		Pruefer := true
+		for j := range len(l2) {
+			if l1[i] == l2[j] {
+				Pruefer = false
+			}
+		}
+		if Pruefer == true {
+			Ausgabe = append(Ausgabe, l1[i])
+		}
+	}
+
+	for i := range len(l2) {
+		Pruefer := true
+		for j := range len(l1) {
+			if l2[i] == l1[j] {
+				Pruefer = false
+			}
+		}
+		if Pruefer == true {
+			Ausgabe = append(Ausgabe, l2[i])
+		}
+	}
+
+	return Ausgabe
 }
