@@ -11,5 +11,28 @@ MAX. PUNKTE: 10
 // Falls die Liste first oder last nicht enthält, oder falls last vor first vorkommt,
 // soll die leere Liste geliefert werden.
 func ExcludeStringsBetween(list []string, first, last string) []string {
-	return []string{}
+	firstpos := 0
+	lastpos := 0
+	Ausgabe := []string{}
+
+	for i := range len(list) {
+		if list[i] == first {
+			firstpos = i
+		}
+		if list[i] == last {
+			lastpos = i
+		}
+	}
+
+	for i := range len(list) {
+		if i > lastpos || i < firstpos {
+			Ausgabe = append(Ausgabe, list[i])
+		}
+	}
+
+	if firstpos == lastpos || firstpos > lastpos {
+		return []string{}
+	}
+
+	return Ausgabe
 }
